@@ -1,0 +1,80 @@
+:root {
+  /* Typography */
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Surfaces */
+  --bg-outer: #E9EDF5;
+  --bg-workspace: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-subtle: #F4F6FA;
+  --bg-overlay: rgba(23, 23, 23, 0.48);
+
+  /* Ink & Text (WCAG AA verified against #FFFFFF) */
+  --text-primary: #171717;
+  --text-secondary: #666666;
+  --text-muted: #707070;
+  --text-on-dark: #FFFFFF;
+  --text-on-card: #171717;
+  --text-on-card-meta: #2B2B2B;
+
+  /* Borders */
+  --border-subtle: #EAEAEA;
+  --border-input: #8C93A0;
+  --border-focus: #171717;
+
+  /* Actions & Semantic Feedback */
+  --action-primary: #171717;
+  --action-primary-hover: #2E2E2E;
+  --star-active: #F5B82E;
+  --danger: #C62828;
+  --danger-hover: #A41E1E;
+  --danger-bg: #FDECEC;
+  --danger-border: #F5C2C2;
+  --success: #1E6B3B;
+  --success-bg: #EAF6EE;
+  --success-border: #BFE3CC;
+  --warning: #9A5500;
+  --warning-bg: #FFF5E6;
+
+  /* Docket Pastel Note Palette */
+  --note-yellow: #FFD078;
+  --note-coral: #FF9678;
+  --note-lime: #E5EF91;
+  --note-lavender: #B58BEF;
+  --note-cyan: #16C5DE;
+  --note-pink: #F4B8CB;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radii (deliberate hierarchy) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 20px;
+  --radius-shell: 28px;
+  --radius-full: 9999px;
+
+  /* Restrained Elevation */
+  --shadow-shell: 0 20px 48px rgba(23, 29, 45, 0.06);
+  --shadow-card-hover: 0 10px 24px rgba(23, 23, 23, 0.09);
+  --shadow-modal: 0 24px 60px rgba(23, 23, 23, 0.18);
+  --shadow-toast: 0 10px 28px rgba(23, 23, 23, 0.14);
+
+  /* Layout Dimensions */
+  --sidebar-width: 204px;
+  --mobile-nav-height: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-normal: 220ms;
+}

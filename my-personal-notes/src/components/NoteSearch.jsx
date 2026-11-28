@@ -1,25 +1,32 @@
 import React from 'react';
+import { Search, X } from 'lucide-react';
 
 function NoteSearch({ onSearch, keyword }) {
-  const handleChange = (event) => onSearch(event.target.value);
-  const handleClear = () => onSearch('');
-
   return (
     <div className="note-search" data-testid="note-search">
+      <label htmlFor="notes-search-input" className="sr-only">
+        Search notes
+      </label>
+      <span className="note-search__icon" aria-hidden="true">
+        <Search size={18} strokeWidth={2} />
+      </span>
       <input
-        type="text"
-        placeholder="Cari catatan..."
+        id="notes-search-input"
+        type="search"
+        placeholder="Search notes..."
         value={keyword}
-        onChange={handleChange}
+        onChange={(event) => onSearch(event.target.value)}
         data-testid="note-search-input"
       />
       {keyword && (
         <button
+          type="button"
           className="note-search__clear"
-          onClick={handleClear}
+          onClick={() => onSearch('')}
+          aria-label="Clear search"
           data-testid="note-search-clear"
         >
-          &times;
+          <X size={16} aria-hidden="true" />
         </button>
       )}
     </div>

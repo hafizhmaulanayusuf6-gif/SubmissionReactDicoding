@@ -1,55 +1,91 @@
 import React from 'react';
-import { showFormattedDate } from '../utils';
+import { sanitizeNoteColor, showFormattedDate } from '../utils';
 import NoteActionButton from './NoteActionButton';
 
-// Helper untuk highlight (tambahan, tidak ada TODO)
 const highlightText = (text, keyword) => {
-  if (!keyword || keyword.trim() === '') return text;
-  const regex = new RegExp(`(${keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-  const parts = text.split(regex);
-  return parts.map((part, index) =>
-    regex.test(part) ? <mark key={index}>{part}</mark> : part
-  );
+  const trimmed = (keyword ?? '').trim();
+  if (!trimmed) return text;
+
+  const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`(${escaped})`, 'gi');
+  const parts = String(text).split(regex);
+  const lowerKeyword = trimmed.toLowerCase();
+
+  return parts.map((part, index) => (
+    part.toLowerCase() === lowerKeyword
+      ? <mark key={index}>{part}</mark>
+      : part
+  ));
 };
 
-function NoteItem({ note, onDelete, onArchive, keyword }) {
+function NoteItem({
+  note,
+  keyword,
+  busy = false,
+  onEdit,
+  onDelete,
+  onArchive,
+  onFavorite,
+}) {
+  const cardColor = sanitizeNoteColor(note.color);
+
   return (
-    <div
+    <article
       className="note-item"
+      style={{ backgroundColor: cardColor }}
       data-testid="note-item"
       data-note-id={note?.id}
     >
-      <div className="note-item__content" data-testid="note-item-content">
-        {/* TODO [Basic] tampilkan judul catatan menggunakan note.title */}
-        {/* TODO [Advanced] sorot kata kunci pencarian dalam judul menggunakan elemen <mark>. */}
-        <h3 className="note-item__title" data-testid="note-item-title">
-          {highlightText(note.title, keyword)}
-        </h3>
-        {/* TODO [Basic] gunakan util showFormattedDate untuk menampilkan tanggal dibuat. */}
-        <p className="note-item__date" data-testid="note-item-date">
+      <div className="note-item__header">
+        <div className="note-item__content" data-testid="note-item-content">
+          <h3 className="note-item__title" data-testid="note-item-title">
+            {highlightText(note.title, keyword)}
+          </h3>
+          <p className="note-item__body" data-testid="note-item-body">
+            {highlightText(note.body, keyword)}
+          </p>
+        </div>
+
+        <NoteActionButton
+          variant="favorite"
+          active={Boolean(note.isFavorite)}
+          disabled={busy}
+          onClick={() => onFavorite(note)}
+          dataTestId="note-item-favorite-button"
+        />
+      </div>
+
+      <div className="note-item__footer">
+        <time
+          className="note-item__date"
+          dateTime={note.createdAt}
+          data-testid="note-item-date"
+        >
           {showFormattedDate(note.createdAt)}
-        </p>
-        {/* TODO [Basic] tampilkan isi catatan dari note.body */}
-        {/* TODO [Advanced] sorot kata kunci pencarian dalam isi menggunakan elemen <mark>. */}
-        <p className="note-item__body" data-testid="note-item-body">
-          {highlightText(note.body, keyword)}
-        </p>
+        </time>
+
+        <div className="note-item__action" data-testid="note-item-action">
+          <NoteActionButton
+            variant={note.archived ? 'unarchive' : 'archive'}
+            disabled={busy}
+            onClick={() => onArchive(note)}
+            dataTestId="note-item-archive-button"
+          />
+          <NoteActionButton
+            variant="delete"
+            disabled={busy}
+            onClick={() => onDelete(note)}
+            dataTestId="note-item-delete-button"
+          />
+          <NoteActionButton
+            variant="edit"
+            disabled={busy}
+            onClick={() => onEdit(note)}
+            dataTestId="note-item-edit-button"
+          />
+        </div>
       </div>
-      <div className="note-item__action" data-testid="note-item-action">
-        {/* TODO [Skilled] pecah tombol aksi menjadi komponen terpisah bernama `NoteActionButton` dengan menerima props `variant` dan `onClick` */}
-        <NoteActionButton
-          variant="delete"
-          onClick={() => onDelete(note.id)}
-          dataTestId="note-item-delete-button"
-        />
-        {/* TODO [Advanced] implementasikan tombol arsip untuk fitur mengarsipkan catatan */}
-        <NoteActionButton
-          variant={note.archived ? 'unarchive' : 'archive'}
-          onClick={() => onArchive(note.id)}
-          dataTestId="note-item-archive-button"
-        />
-      </div>
-    </div>
+    </article>
   );
 }
 
